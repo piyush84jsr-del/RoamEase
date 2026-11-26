@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "purpose": "RoamEase 360 degree virtual tour catalogue",
+  "rightsPolicy": "Only add panorama assets after checking the individual asset licence and recording creator, source URL, licence name, attribution text, and verification date. Do not rehost third-party imagery unless the licence or rights holder permits it.",
+  "viewer": "Marzipano",
+  "destinationsSource": "../places-data.json",
+  "tours": []
+}

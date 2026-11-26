@@ -1,0 +1,27 @@
+RoamEase - Animated Destination Banner Update
+============================================
+
+What changed
+------------
+- Replaced the old static tourism-banner.jpg image in index.html with a seven-slide destination slideshow.
+- Destination order: Taj Mahal (Agra), Ooty, Rishikesh, Mizoram (Aizawl), Kerala, Rajasthan (Jaipur), Kashmir (Dal Lake).
+- Added seven working navigation dots, previous/next controls, automatic 5-second rotation, and smooth cross-fade/zoom transitions.
+- Automatic rotation pauses while the pointer is over the banner or keyboard focus is inside it; it resumes after leaving.
+- Added a translucent glass-style text panel and responsive styling for mobile and desktop.
+- Added optimized WebP slideshow assets in banner-images/.
+
+Files added
+-----------
+- tourism-slideshow.css
+- tourism-slideshow.js
+- banner-images/*.webp
+
+Files updated
+-------------
+- index.html
+
+All existing project files and feature scripts have been retained. The original tourism-banner.jpg and all existing image folders are retained in the project but are no longer used as the homepage banner.
+
+Run
+---
+Open the project folder in VS Code and run the same local server workflow you already use. Open index.html through your local server (not as a file:// page) so the existing API-backed features continue to work.

@@ -1,0 +1,12 @@
+RoamEase page-style navigation update
+
+What changed:
+- Added a premium sticky navigation bar with Home, Explore India, AI Planner, Tourism Map, Travel Services, Accessibility, Reviews and SOS.
+- Added page-style show/hide navigation so the existing single-page feature markup is displayed as separate screens.
+- Kept the existing Map code (app1.js) and chatbot code (chatbot.js) unchanged.
+- Kept the existing server.js, map data, Gemini chatbot integration, planner, feedback, SOS and destination assets unchanged.
+
+Important:
+- This is a UI/navigation update, not a rewrite of the Map or chatbot.
+- Open index.html through the same local server workflow you already use.
+- Test Tourism Map after opening its navigation item. If Google Maps has trouble resizing after being hidden, refresh once while on the Map page; the new navigation also dispatches a window resize when opening it.

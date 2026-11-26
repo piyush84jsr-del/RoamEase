@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoamEase — Accessible Tourism India</title>
+<meta name="description" content="Find accessible tourist destinations across India, plan barrier-free trips, and book transport, stays and rides.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBkL95yHynKijw8d9S0dQ32nGLeRI44t_k" async defer></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tourism-slideshow.css">
+
+<style>
+#map.google-map {
+    width: 100%;
+    height: 600px;
+    min-height: 600px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    background: #e9eef3;
+}
+.sugam-phone-fieldset{border:0;padding:0;margin:0 0 16px}.sugam-phone-fieldset legend{font-weight:700;margin-bottom:6px}.sugam-phone-row{display:grid;grid-template-columns:minmax(190px,1fr) minmax(170px,1.7fr);gap:10px;align-items:end}.sugam-phone-code-label,.sugam-phone-number-label{display:block}.sugam-phone-row select,.sugam-phone-row input{width:100%;box-sizing:border-box}.sugam-field-help{font-size:.84rem;line-height:1.45;margin:5px 0 8px;color:#667085}.sugam-phone-code-label[hidden]{display:none!important}@media(max-width:620px){.sugam-phone-row{grid-template-columns:1fr}}
+
+.sugam-profile-box{margin:16px 0;padding:16px;border:1px solid #dfe6ee;border-radius:14px;background:#f8fafc}
+.sugam-profile-box legend{font-size:16px;font-weight:800;color:#1e3a5c;padding:0 5px}
+.sugam-profile-intro{margin:2px 0 13px!important;color:#667085;font-size:13px;line-height:1.5}
+.sugam-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sugam-profile-option{display:flex!important;align-items:flex-start;gap:10px;margin:0!important;padding:11px;border:1px solid #e1e7ee;border-radius:10px;background:#fff;cursor:pointer;transition:.15s ease}
+.sugam-profile-option:hover{border-color:#1e3a5c;background:#f7faff}
+.sugam-profile-option:focus-within{outline:3px solid rgba(224,146,31,.45);outline-offset:2px}
+.sugam-profile-option input{width:18px!important;height:18px;margin:2px 0 0!important;flex:0 0 auto}
+.sugam-profile-content{display:flex;flex-direction:column;gap:3px;line-height:1.4}
+.sugam-profile-content strong{font-size:13px;color:#1e3a5c}
+.sugam-profile-content span{font-size:12px;color:#596579;font-weight:500}
+@media(max-width:620px){.sugam-profile-grid{grid-template-columns:1fr}}
+
+</style>
+
+<style id="accessibleFacilitiesStyles">
+#accessibleFacilitiesSection {
+  display:block!important;width:min(1200px,calc(100% - 32px));
+  margin:28px auto!important;padding:28px!important;box-sizing:border-box;
+  background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.10);
+  position:relative;z-index:2;
+}
+#accessibleFacilitiesSection .facility-controls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#accessibleFacilitiesSection select,#accessibleFacilitiesSection button{
+  padding:10px 14px;min-height:42px;border-radius:9px;border:1px solid #d6dbe1
+}
+#accessibleFacilitiesSection button{cursor:pointer}
+#facilityCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.facility-card{display:flex;gap:12px;padding:16px;border:1px solid #e1e5e9;border-radius:14px;background:#fafbfc}
+.facility-icon{font-size:30px}.facility-content{min-width:0}.facility-content h3{margin:0 0 6px}
+.facility-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.facility-tags span{padding:4px 7px;border-radius:999px;background:#eef5ef;font-size:12px}
+.facility-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.facility-actions button{padding:7px 10px!important;min-height:36px!important}
+</style>
+
+
+<style id="sugam-first-auth-css">
+.sugam-first-gate{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,rgba(19,42,69,.99),rgba(44,91,64,.98));overflow:auto}
+.sugam-first-gate[hidden]{display:none}
+.sugam-gate-card{width:min(560px,100%);max-height:95vh;overflow:auto;background:#fff;color:#241c13;border-radius:24px;padding:34px;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.sugam-gate-logo{width:58px;height:58px;border-radius:15px;background:#e0921f;display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:18px}
+.sugam-gate-card h1{font-family:Georgia,serif;font-size:31px;line-height:1.1;margin:0 0 8px}
+.sugam-gate-card .sub{color:#667085;font-size:14px;margin:0 0 20px;line-height:1.55}
+.sugam-gate-tabs{display:flex;gap:4px;background:#eef1f4;padding:4px;border-radius:10px;margin-bottom:18px}
+.sugam-gate-tab{flex:1;border:0;background:transparent;padding:12px;border-radius:8px;font-weight:800;color:#64748b;cursor:pointer}
+.sugam-gate-tab.active{background:#fff;color:#1e3a5c;box-shadow:0 2px 7px rgba(0,0,0,.08)}
+.sugam-gate-form{display:none}.sugam-gate-form.active{display:block}
+.sugam-gate-form h2{margin:0 0 5px;font-size:25px}.sugam-gate-form p{margin:0 0 15px;color:#667085;font-size:13px;line-height:1.5}
+.sugam-gate-form label{display:block;font-size:13px;font-weight:700;margin:11px 0}
+.sugam-gate-form input[type="text"],.sugam-gate-form input[type="email"],.sugam-gate-form input[type="tel"],.sugam-gate-form input[type="password"]{width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;outline:none;font-family:inherit}
+.sugam-gate-form input:focus{border-color:#1e3a5c;box-shadow:0 0 0 3px rgba(30,58,92,.12)}
+
+.sugam-password-rules{background:#f7f9fb;border:1px solid #e3e8ee;border-radius:10px;padding:11px 13px;margin:8px 0 12px;font-size:12px}
+.sugam-password-rules strong{display:block;margin-bottom:7px;color:#334155}.sugam-rule{margin:4px 0;color:#b42318}.sugam-rule.valid{color:#16794c}.sugam-confirm-status{font-size:12px;margin-top:6px;min-height:16px}.sugam-confirm-status.ok{color:#16794c}.sugam-confirm-status.bad{color:#b42318}
+.sugam-forgot{text-align:right;margin:-2px 0 12px}.sugam-forgot button{border:0;background:none;color:#1e3a5c;font-size:12px;font-weight:800;cursor:pointer}
+.sugam-gate-submit{width:100%;border:0;border-radius:10px;padding:13px;background:#1e3a5c;color:#fff;font-weight:800;cursor:pointer;margin-top:7px}.sugam-gate-submit:hover{background:#132a45}
+.sugam-gate-message{min-height:19px;text-align:center;font-size:13px;margin:8px 0}.sugam-gate-message.error{color:#b42318!important}.sugam-gate-message.success{color:#16794c!important}.sugam-user-bar{align-items:center;gap:9px;margin-left:auto}.sugam-user-bar #sugamUserName{color:#fff;font-weight:700;font-size:13px}.sugam-logout-btn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}.sugam-logout-btn:focus-visible,.sugam-gate-tab:focus-visible,.sugam-gate-submit:focus-visible,.sugam-forgot button:focus-visible{outline:3px solid #e0921f;outline-offset:2px}.sugam-gate-note{text-align:center;color:#8a94a6;font-size:11px;line-height:1.5;margin-top:14px}
+.sugam-a11y-box{margin:14px 0;padding:13px;border:1px solid #e3e8ee;border-radius:12px;background:#f8fafc}.sugam-a11y-box h3{font-size:14px;margin:0 0 4px;color:#1e3a5c}.sugam-a11y-box p{margin:0 0 9px!important}.sugam-a11y-options{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}.sugam-a11y-option{display:flex!important;align-items:center;gap:7px;font-weight:600!important;margin:0!important}.sugam-a11y-option input{width:auto!important;margin:0!important}
+.sugam-forgot-panel{display:none;background:#f8fafc;border:1px solid #e3e8ee;border-radius:12px;padding:14px;margin:10px 0 14px}.sugam-forgot-panel.active{display:block}.sugam-forgot-panel h3{font-size:18px;margin:0 0 5px}.sugam-forgot-panel p{margin:0 0 10px!important}.sugam-forgot-actions{display:flex;gap:8px}.sugam-forgot-actions button{flex:1}.sugam-secondary{background:#eef1f4!important;color:#1e3a5c!important}
+body.sugam-login-locked{overflow:hidden}
+@media(max-width:520px){.sugam-gate-card{padding:24px;border-radius:20px}.sugam-gate-card h1{font-size:27px}.sugam-a11y-options{grid-template-columns:1fr}}
+</style>
+
+
+<style id="feedbackStyles">
+#reviews{padding:64px 0;background:#f7f9fb}
+#reviews .reviews-layout{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:24px;margin-top:28px}
+#reviews .review-form,#reviews .reviews-list-panel{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(0,0,0,.07)}
+#reviews .review-field{margin-bottom:16px}
+#reviews .review-field label,#reviews .review-rating-field legend{display:block;font-weight:800;color:#1e3a5c;margin-bottom:7px}
+#reviews .review-field input[type=text],#reviews .review-field select,#reviews .review-field textarea,#reviews .review-field input[type=file],#reviews .reviews-toolbar select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+#reviews .review-field textarea{resize:vertical;min-height:120px}
+#reviews .review-field small{display:block;color:#64748b;margin-top:5px;font-size:12px}
+#reviews .review-rating-field{border:0;padding:0;margin:0 0 18px}
+#reviews .star-picker{display:flex;gap:4px}
+#reviews .star-btn{border:0;background:transparent;color:#cbd5e1;font-size:34px;line-height:1;cursor:pointer;padding:2px}
+#reviews .star-btn.active{color:#e0921f}
+#reviews .star-btn:focus-visible{outline:3px solid rgba(224,146,31,.4);border-radius:6px}
+#reviews .rating-text{font-size:13px;color:#64748b;margin-top:5px}
+#reviews .review-actions{display:flex;gap:9px;flex-wrap:wrap}
+#reviews .review-actions button{cursor:pointer}
+#reviews .review-message{min-height:20px;margin:10px 0 0;font-weight:700}
+#reviews .photo-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#reviews .photo-thumb{position:relative;width:76px;height:76px}
+#reviews .photo-thumb img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:1px solid #dbe2ea}
+#reviews .photo-remove{position:absolute;right:-6px;top:-6px;width:23px;height:23px;border:0;border-radius:50%;background:#1e3a5c;color:#fff;cursor:pointer}
+#reviews .reviews-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+#reviews .reviews-toolbar>div{display:flex;flex-direction:column;gap:3px}
+#reviews .reviews-toolbar>div span{font-size:12px;color:#64748b}
+#reviews .reviews-toolbar select{width:auto;min-width:190px}
+#reviews .review-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+#reviews .review-stat{padding:12px;border-radius:12px;background:#f7f9fb;text-align:center}
+#reviews .review-stat strong{display:block;color:#1e3a5c}
+#reviews .review-stat span{font-size:11px;color:#64748b}
+#reviews .reviews-list{display:grid;gap:12px;max-height:620px;overflow:auto;padding-right:2px}
+#reviews .review-card{border:1px solid #e2e8f0;border-radius:14px;padding:15px;background:#fff}
+#reviews .review-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#reviews .review-author{display:flex;gap:9px;align-items:center}
+#reviews .review-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1e3a5c;color:#fff;font-weight:800}
+#reviews .review-author strong,#reviews .review-author span{display:block}
+#reviews .review-date{font-size:11px;color:#64748b;margin-top:2px}
+#reviews .review-stars{color:#e0921f;white-space:nowrap}
+#reviews .review-destination{display:block;margin:10px 0 5px;font-size:13px;font-weight:800;color:#1e3a5c}
+#reviews .review-text{margin:0;color:#334155;line-height:1.55;white-space:pre-wrap}
+#reviews .review-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#reviews .review-photo{border:0;padding:0;background:none;cursor:pointer}
+#reviews .review-photo img{width:90px;height:90px;object-fit:cover;border-radius:9px}
+#reviews .reviews-empty{text-align:center;padding:45px 20px;color:#64748b}
+#reviews .reviews-empty span{font-size:30px;display:block;margin-bottom:8px}
+.review-photo-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:30000;display:grid;place-items:center;padding:24px}
+.review-photo-lightbox img{max-width:92vw;max-height:88vh;border-radius:12px}
+.review-photo-lightbox button{position:absolute;top:18px;right:20px;border:0;background:#fff;color:#111;border-radius:50%;width:40px;height:40px;font-size:26px;cursor:pointer}
+@media(max-width:820px){#reviews .reviews-layout{grid-template-columns:1fr}}
+@media(max-width:520px){#reviews .review-summary{grid-template-columns:1fr}#reviews .reviews-toolbar{align-items:stretch;flex-direction:column}#reviews .reviews-toolbar select{width:100%}}
+</style>
+
+<style>
+.admin-delete-review{margin-top:12px;border:1px solid #dc2626;background:#fff;color:#b91c1c;border-radius:8px;padding:7px 11px;cursor:pointer;font-weight:600}
+.admin-delete-review:hover{background:#fef2f2}
+#adminStatus.active{color:#16794c;font-weight:600}
+</style>
+
+<style id="destination-image-fix">
+.ticket-image-wrap{width:100%;height:190px;overflow:hidden;background:#eee;position:relative;}
+.ticket-image{display:block;width:100%;height:100%;object-fit:cover;}
+.ticket-image-wrap.image-missing{display:none;}
+</style>
+
+</head>
+<body class="sugam-login-locked">
+
+<div class="sugam-first-gate" id="sugamFirstGate" aria-hidden="false">
+  <div class="sugam-gate-card" role="dialog" aria-modal="true" aria-labelledby="sugamGateTitle">
+    <div class="sugam-gate-logo"></div>
+    <h1 id="sugamGateTitle">Welcome to RoamEase</h1>
+    <p class="sub">Please login or register first. Create an accessibility profile so your future journeys can be personalized.</p>
+    <div class="sugam-gate-tabs" role="tablist" aria-label="Account access">
+      <button class="sugam-gate-tab active" id="sugamLoginTab" type="button" data-gate-tab="login" aria-controls="sugamGateLogin" aria-selected="true">Login</button>
+      <button class="sugam-gate-tab" id="sugamRegisterTab" type="button" data-gate-tab="register" aria-controls="sugamGateRegister" aria-selected="false">Register</button>
+    </div>
+    <div class="sugam-gate-message" id="sugamGateMessage" aria-live="polite"></div>
+
+    <form class="sugam-gate-form active" id="sugamGateLogin" aria-hidden="false">
+      <h2>Sign in</h2>
+      <p>Enter your registered email or phone number to continue.</p>
+      <label for="sugamGateLoginContact">Email or phone
+        <input id="sugamGateLoginContact" type="text" autocomplete="username" required placeholder="you@example.com or +91 9876543210">
+      </label>
+      <label for="sugamGateLoginPassword">Password
+        <div>
+          <input id="sugamGateLoginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+      </label>
+      <div class="sugam-forgot"><button type="button" id="sugamForgotOpen">Forgot password?</button></div>
+      <div class="sugam-forgot-panel" id="sugamForgotPanel">
+        <h3>Reset your password</h3>
+        <p>For this prototype, enter the email or phone saved with your account. A real backend can send an OTP/reset link.</p>
+        <label for="sugamGateLoginContact">Email or phone
+          <input id="sugamForgotContact" type="text" placeholder="Enter your registered email or phone">
+        </label>
+        <div class="sugam-forgot-actions">
+          <button class="sugam-gate-submit" type="submit" form="sugamForgotForm">Send reset instructions</button>
+          <button class="sugam-gate-submit sugam-secondary" type="button" id="sugamForgotClose">Cancel</button>
+        </div>
+      </div>
+      <button class="sugam-gate-submit" type="submit">Login &amp; Continue</button>
+    </form>
+
+    <form class="sugam-gate-form" id="sugamGateRegister" aria-hidden="true">
+      <h2>Create account</h2>
+      <p>Save your basic details and accessibility preferences before exploring RoamEase.</p>
+      <label for="sugamGateRegisterName">Full name
+        <input id="sugamGateRegisterName" type="text" autocomplete="name" minlength="2" required placeholder="Enter your full name">
+      </label>
+      <fieldset class="sugam-phone-fieldset">
+        <legend>Phone number</legend>
+        <p class="sugam-field-help">International travellers can use their own country code. Example: +44 7123 456789.</p>
+        <div class="sugam-phone-row">
+          <label for="sugamGateCountryCode" class="sugam-phone-code-label">Country code
+            <select id="sugamGateCountryCode" autocomplete="tel-country-code">
+              <option value="+91">India (+91)</option>
+              <option value="+1">USA/Canada (+1)</option>
+              <option value="+44">United Kingdom (+44)</option>
+              <option value="+61">Australia (+61)</option>
+              <option value="+971">UAE (+971)</option>
+              <option value="+65">Singapore (+65)</option>
+              <option value="+81">Japan (+81)</option>
+              <option value="+49">Germany (+49)</option>
+              <option value="+33">France (+33)</option>
+              <option value="+39">Italy (+39)</option>
+              <option value="+86">China (+86)</option>
+              <option value="+7">Russia/Kazakhstan (+7)</option>
+              <option value="+27">South Africa (+27)</option>
+              <option value="+94">Sri Lanka (+94)</option>
+              <option value="+880">Bangladesh (+880)</option>
+              <option value="+977">Nepal (+977)</option>
+              <option value="other">Other country code</option>
+            </select>
+          </label>
+          <label for="sugamGateOtherCountryCode" id="sugamOtherCodeWrap" class="sugam-phone-code-label" hidden>
+            Enter country code
+            <input id="sugamGateOtherCountryCode" type="tel" inputmode="tel" autocomplete="tel-country-code" placeholder="+XXX">
+          </label>
+          <label for="sugamGateRegisterPhone" class="sugam-phone-number-label">Mobile number
+            <input id="sugamGateRegisterPhone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Enter your mobile number">
+          </label>
+        </div>
+        <div class="sugam-field-help" id="sugamPhoneHelp">India selected: enter your 10-digit Indian mobile number.</div>
+      </fieldset>
+      <label for="sugamGateRegisterEmail">Email
+        <input id="sugamGateRegisterEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label for="sugamGateRegisterPassword">Create password
+        <div>
+          <input id="sugamGateRegisterPassword" type="password" autocomplete="new-password" required placeholder="Create a strong password">
+        </div>
+      </label>
+      <div class="sugam-password-rules" id="sugamPasswordRules">
+        <strong>Password must contain:</strong>
+        <div class="sugam-rule" data-rule="length">✗ At least 8 characters</div>
+        <div class="sugam-rule" data-rule="upper">✗ One uppercase letter (A-Z)</div>
+        <div class="sugam-rule" data-rule="lower">✗ One lowercase letter (a-z)</div>
+        <div class="sugam-rule" data-rule="number">✗ One number (0-9)</div>
+        <div class="sugam-rule" data-rule="special">✗ One special character (!@#$%)</div>
+      </div>
+      <label for="sugamGateRegisterConfirm">Confirm password
+        <div>
+          <input id="sugamGateRegisterConfirm" type="password" autocomplete="new-password" required placeholder="Re-enter your password">
+        </div>
+        <div class="sugam-confirm-status" id="sugamConfirmStatus"></div>
+      </label>
+
+      <fieldset class="sugam-profile-box">
+        <legend>Accessibility profile</legend>
+        <p class="sugam-profile-intro">Select all categories that describe the assistance or travel preferences you may need. You can choose more than one.</p>
+
+        <div class="sugam-profile-grid">
+
+          <label class="sugam-profile-option">
+            <input type="checkbox" value="mobility" name="sugamAccessibility">
+            <span class="sugam-profile-content">
+              <strong>Mobility</strong>
+              <span>Wheelchair, walking difficulty, cannot use stairs, low walking tolerance.</span>
+            </span>
+          </label>
+
+          <label class="sugam-profile-option">
+            <input type="checkbox" value="visual" name="sugamAccessibility">
+            <span class="sugam-profile-content">
+              <strong>Visual</strong>
+              <span>Blind/low vision, audio guidance, high-contrast information.</span>
+            </span>
+          </label>
+
+          <label class="sugam-profile-option">
+            <input type="checkbox" value="hearing" name="sugamAccessibility">
+            <span class="sugam-profile-content">
+              <strong>Hearing</strong>
+              <span>Deaf/hard of hearing, visual/text alerts.</span>
+            </span>
+          </label>
+
+          <label class="sugam-profile-option">
+            <input type="checkbox" value="cognitive" name="sugamAccessibility">
+            <span class="sugam-profile-content">
+              <strong>Cognitive / sensory</strong>
+              <span>Lower-crowd or quieter environments, predictable routes, simplified information.</span>
+            </span>
+          </label>
+
+          <label class="sugam-profile-option">
+            <input type="checkbox" value="age" name="sugamAccessibility">
+            <span class="sugam-profile-content">
+              <strong>Age-related</strong>
+              <span>Elderly-friendly routes, reduced walking, rest-point preferences.</span>
+            </span>
+          </label>
+
+          <label class="sugam-profile-option">
+            <input type="checkbox" value="temporary" name="sugamAccessibility">
+            <span class="sugam-profile-content">
+              <strong>Temporary needs</strong>
+              <span>Injury or temporary mobility restrictions.</span>
+            </span>
+          </label>
+
+        </div>
+      </fieldset>
+
+      <button class="sugam-gate-submit" type="submit">Register &amp; Continue</button>
+    </form>
+    <div class="sugam-gate-note">Prototype version: account data is currently stored in this browser. Connect the backend before using real user accounts.</div>
+  </div>
+</div>
+
+<form id="sugamForgotForm" style="display:none"></form>
+
+
+<a href="#main" class="sr-only">Skip to main content</a>
+
+<section data-page="home" class="roamease-slideshow" aria-label="Featured destinations across India" tabindex="0">
+  <div class="slideshow-track">
+    <article class="destination-slide is-active" aria-hidden="false">
+      <img src="banner-images/taj-mahal.webp" alt="Taj Mahal in Agra, Uttar Pradesh" fetchpriority="high" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 01 / 07</span>
+        <h2>Taj Mahal <span>Agra, Uttar Pradesh</span></h2>
+        <p>Witness the timeless beauty of India's iconic monument of love.</p>
+      </div>
+    </article>
+    <article class="destination-slide" aria-hidden="true">
+      <img src="banner-images/ooty.webp" alt="Green hills and hillside town of Ooty, Tamil Nadu" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 02 / 07</span>
+        <h2>Ooty <span>Tamil Nadu</span></h2>
+        <p>Breathe in the mountain air among rolling hills and tea gardens.</p>
+      </div>
+    </article>
+    <article class="destination-slide" aria-hidden="true">
+      <img src="banner-images/rishikesh.webp" alt="Temple beside the Ganges in Rishikesh, Uttarakhand" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 03 / 07</span>
+        <h2>Rishikesh <span>Uttarakhand</span></h2>
+        <p>Find your calm where the Ganges meets the Himalayan foothills.</p>
+      </div>
+    </article>
+    <article class="destination-slide" aria-hidden="true">
+      <img src="banner-images/mizoram-aizawl.webp" alt="Hillside city of Aizawl in Mizoram" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 04 / 07</span>
+        <h2>Mizoram <span>North-East India</span></h2>
+        <p>Explore misty green ridges and the beautiful hill city of Aizawl.</p>
+      </div>
+    </article>
+    <article class="destination-slide" aria-hidden="true">
+      <img src="banner-images/kerala-backwaters.webp" alt="Traditional houseboat on the Kerala backwaters" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 05 / 07</span>
+        <h2>Kerala <span>God's Own Country</span></h2>
+        <p>Drift through peaceful backwaters framed by tropical greenery.</p>
+      </div>
+    </article>
+    <article class="destination-slide" aria-hidden="true">
+      <img src="banner-images/rajasthan-jaipur.webp" alt="Hawa Mahal in Jaipur, Rajasthan" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 06 / 07</span>
+        <h2>Rajasthan <span>Jaipur, the Pink City</span></h2>
+        <p>Step into royal heritage, colourful streets and timeless forts.</p>
+      </div>
+    </article>
+    <article class="destination-slide" aria-hidden="true">
+      <img src="banner-images/kashmir-dal-lake.webp" alt="Dal Lake surrounded by mountains in Srinagar, Kashmir" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">DISCOVER INDIA · 07 / 07</span>
+        <h2>Kashmir <span>Srinagar, Jammu &amp; Kashmir</span></h2>
+        <p>Experience serene lakes, mountain views and unforgettable beauty.</p>
+      </div>
+    </article>
+  </div>
+  <button class="slide-arrow slide-arrow-prev" type="button" data-slide-prev aria-label="Previous destination">&#10094;</button>
+  <button class="slide-arrow slide-arrow-next" type="button" data-slide-next aria-label="Next destination">&#10095;</button>
+  <div class="slideshow-footer">
+    <span class="slideshow-caption">A JOURNEY THROUGH INCREDIBLE INDIA</span>
+    <div class="slideshow-dots" role="group" aria-label="Choose a destination">
+      <button type="button" class="slide-dot is-active" data-slide-to="0" aria-label="Show Taj Mahal, Agra" aria-current="true"></button>
+      <button type="button" class="slide-dot" data-slide-to="1" aria-label="Show Ooty"></button>
+      <button type="button" class="slide-dot" data-slide-to="2" aria-label="Show Rishikesh"></button>
+      <button type="button" class="slide-dot" data-slide-to="3" aria-label="Show Mizoram"></button>
+      <button type="button" class="slide-dot" data-slide-to="4" aria-label="Show Kerala"></button>
+      <button type="button" class="slide-dot" data-slide-to="5" aria-label="Show Rajasthan"></button>
+      <button type="button" class="slide-dot" data-slide-to="6" aria-label="Show Kashmir"></button>
+    </div>
+    <span class="slideshow-auto-label"><span class="auto-pulse"></span> AUTO EXPLORE</span>
+  </div>
+</section>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <div>
+        <h1>RoamEase</h1>
+        <div class="tagline">ACCESSIBLE TOURISM INDIA</div>
+      </div>
+    </div>
+    <button class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel">
+      <span aria-hidden="true">♿</span> Accessibility tools
+    </button>
+  
+<div id="sugamUserBar" class="sugam-user-bar" style="display:none;">
+  <span id="sugamUserName"></span>
+  <button id="sugamLogoutBtn" class="sugam-logout-btn" type="button">Logout</button>
+</div>
+
+  </div>
+</header>
+
+<div class="a11y-panel" id="a11yPanel">
+  <div class="a11y-panel-inner">
+    <button type="button" onclick="increaseText()">A+ Larger text</button>
+    <button type="button" onclick="decreaseText()">A− Smaller text</button>
+    <button type="button" onclick="resetText()">Reset text</button>
+    <span class="divider"></span>
+    <button type="button" id="contrastBtn" onclick="toggleHighContrast()">◐ High contrast</button>
+    <span class="divider"></span>
+    <button type="button" onclick="readPage()">🔊 Read page</button>
+    <button type="button" onclick="stopReading()">⏹ Stop reading</button>
+  </div>
+</div>
+
+<nav class="subnav premium-nav" aria-label="Main navigation">
+  <div class="subnav-inner">
+    <button type="button" class="page-nav-link active" data-page-target="home">Home</button>
+    <button type="button" class="page-nav-link" data-page-target="explore">Explore India</button>
+    <button type="button" class="page-nav-link" data-page-target="planner">AI Planner</button>
+    <button type="button" class="page-nav-link" data-page-target="virtual-tours">360° Virtual Tours</button>
+    <button type="button" class="page-nav-link" data-page-target="map">Tourism Map</button>
+    <button type="button" class="page-nav-link" data-page-target="travel">Travel Services</button>
+    <button type="button" class="page-nav-link" data-page-target="reviews">Reviews</button>
+    <button type="button" class="page-nav-link" data-page-target="language">🌐 Language Assistant</button>
+    <button type="button" class="page-nav-link sos-nav-link" data-page-target="sos">🚨 SOS</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section data-page="home" class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">225 destinations · 29 states · 5 accessibility needs</span>
+      <h2>Explore India,<br><em>without barriers.</em></h2>
+      <p>Search real destinations across every corner of the country, filter by the access you need, and plan a trip — from monuments and hill stations to trains, hotels and rides — all in one place.</p>
+      <div class="ticket-stats">
+        <div class="ticket-stat"><strong id="statPlaces">225</strong><span>Destinations</span></div>
+        <div class="ticket-stat"><strong id="statStates">29</strong><span>States &amp; UTs</span></div>
+        <div class="ticket-stat"><strong>5</strong><span>Access categories</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOME QUICK ACCESS FEATURES ================= -->
+  <section data-page="home" id="home-quick-access" class="home-quick-access">
+    <div class="wrap">
+      <div class="section-head home-quick-heading">
+        <div>
+          <span class="eyebrow">Plan with confidence</span>
+          <h2>Everything you need for an easier journey</h2>
+          <p>Explore destinations on the map and discover accessibility information before you travel.</p>
+        </div>
+      </div>
+      <div class="home-feature-grid">
+        <article class="home-feature-card home-map-card">
+          <div class="home-feature-icon" aria-hidden="true">🗺️</div>
+          <div class="home-feature-copy">
+            <span class="home-feature-kicker">EXPLORE WITH EASE</span>
+            <h3>Tourism Map</h3>
+            <p>Discover tourist destinations across India, explore map markers and view destination details in one place.</p>
+            <button type="button" class="home-feature-link" data-page-target="map">Open Tourism Map <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="home-feature-card home-accessibility-card">
+          <div class="home-feature-icon" aria-hidden="true">♿</div>
+          <div class="home-feature-copy">
+            <span class="home-feature-kicker">TRAVEL FOR EVERYONE</span>
+            <h3>Accessibility</h3>
+            <p>Learn about mobility, visual, hearing, cognitive and age-friendly travel support to make informed choices.</p>
+            <button type="button" class="home-feature-link" data-page-target="accessibility">Explore Accessibility <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="home-feature-card home-virtual-card">
+          <div class="home-feature-icon" aria-hidden="true">🌐</div>
+          <div class="home-feature-copy">
+            <span class="home-feature-kicker">EXPERIENCE HERITAGE</span>
+            <h3>360° Virtual Tours</h3>
+            <p>Explore the virtual-tour catalogue, discover panorama availability and meet the upcoming AI Heritage Guide.</p>
+            <button type="button" class="home-feature-link" data-page-target="virtual-tours">Explore Virtual Tours <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="home-feature-card home-language-card">
+          <div class="home-feature-icon" aria-hidden="true">🗣️</div>
+          <div class="home-feature-copy">
+            <span class="home-feature-kicker">SPEAK WITH CONFIDENCE</span>
+            <h3>AI Local Language Assistant</h3>
+            <p>Translate travel phrases, understand local languages and use voice input where your browser supports it.</p>
+            <button type="button" class="home-feature-link" data-page-target="language">Open Language Assistant <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" data-page="explore">
+    <div class="search-panel panel">
+      <label for="searchInput" class="sr-only">Search tourist places, cities or states</label>
+      <input id="searchInput" type="text" placeholder="Search a place, city or state — e.g. Konark, Kerala, Ladakh…" autocomplete="off">
+      <button class="btn btn-primary" onclick="searchPlaces()">🔍 Search</button>
+      <button class="btn btn-ghost" onclick="clearSearch()">Clear</button>
+    </div>
+  </div>
+
+  <!-- ================= EXPLORE / FILTER + RESULTS ================= -->
+  <section data-page="explore" id="explore">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Personalize your journey</span>
+          <h2>Accessibility preferences</h2>
+          <p>Choose a requirement to see destinations that provide relevant accessibility support.</p>
+        </div>
+        <span class="count-pill" id="placeCount">225 places shown</span>
+      </div>
+
+      <div class="chip-row" id="filterChips">
+        <button class="chip active" data-filter="all" onclick="filterAccessibility('all')">🌎 All</button>
+        <button class="chip" data-filter="mobility" onclick="filterAccessibility('mobility')">♿ Mobility</button>
+        <button class="chip" data-filter="visual" onclick="filterAccessibility('visual')">👁️ Visual</button>
+        <button class="chip" data-filter="hearing" onclick="filterAccessibility('hearing')">🦻 Hearing</button>
+        <button class="chip" data-filter="cognitive" onclick="filterAccessibility('cognitive')">🧠 Cognitive</button>
+        <button class="chip" data-filter="age" onclick="filterAccessibility('age')">👴 Age-friendly</button>
+      </div>
+      <p class="filter-status" id="filterStatusText" aria-live="polite">Showing all 225 destinations, sorted A–Z.</p>
+
+      <div class="card-grid" id="placeCards"></div>
+      <div class="load-more" id="loadMoreWrap"></div>
+    </div>
+  </section>
+
+  <!-- ================= AI TRAVEL PLANNER ================= -->
+  <section data-page="planner" id="planner">
+    <div class="wrap panel ai-planner-panel">
+      <div class="section-head">
+        <div class="ai-planner-intro">
+          <span class="eyebrow">RoamEase AI</span>
+          <h2>🤖 Personalized AI Travel Planner</h2>
+          <p>
+            Tell RoamEase where you want to go, your budget, interests and accessibility needs.
+            The AI will create a practical day-by-day plan using RoamEase's verified tourism destinations.
+          </p>
+        </div>
+      </div>
+
+      <form id="aiPlannerForm" class="ai-planner-form">
+        <div class="ai-planner-grid">
+          <div class="ai-planner-field">
+            <label for="aiStartLocation">📍 Starting location</label>
+            <input id="aiStartLocation" type="text" placeholder="e.g. Patna, Bihar" required>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiDestination">🎯 Destination</label>
+            <input id="aiDestination" type="text" placeholder="e.g. Odisha, Jaipur, Kerala" required>
+            <small class="ai-destination-lock">🔒 Only verified places inside this destination will be considered.</small>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiDays">📅 Number of days</label>
+            <select id="aiDays">
+              <option value="1">1 Day</option><option value="2">2 Days</option>
+              <option value="3" selected>3 Days</option><option value="4">4 Days</option>
+              <option value="5">5 Days</option><option value="6">6 Days</option>
+              <option value="7">7 Days</option><option value="10">10 Days</option>
+              <option value="14">14 Days</option>
+            </select>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiBudget">💰 Total budget (₹)</label>
+            <input id="aiBudget" type="number" min="1" step="500" placeholder="e.g. 25000" required>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiTravelers">👥 Travelers</label>
+            <input id="aiTravelers" type="number" min="1" max="20" value="2" required>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiTravelType">🧳 Travel type</label>
+            <select id="aiTravelType">
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+              <option value="solo">Solo</option>
+              <option value="couple">Couple</option>
+              <option value="senior">Senior-friendly</option>
+            </select>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiTravelDate">📆 Planned travel date</label>
+            <input id="aiTravelDate" type="date">
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiTransport">🚗 Transport preference</label>
+            <select id="aiTransport">
+              <option value="any">Any suitable transport</option>
+              <option value="train">Train</option>
+              <option value="bus">Bus</option>
+              <option value="car">Car / cab</option>
+              <option value="flight">Flight + local transport</option>
+              <option value="public transport">Public transport</option>
+            </select>
+          </div>
+          <div class="ai-planner-field">
+            <label for="aiStay">🏨 Accommodation preference</label>
+            <select id="aiStay">
+              <option value="any">Any suitable stay</option>
+              <option value="budget">Budget</option>
+              <option value="mid-range">Mid-range</option>
+              <option value="family-friendly">Family-friendly</option>
+              <option value="accessible">Accessibility-focused</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="ai-check-group">
+          <legend>❤️ What are you interested in?</legend>
+          <div class="ai-checks">
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Heritage"> 🏛️ Heritage</label>
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Culture"> 🎭 Culture</label>
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Nature"> 🌿 Nature</label>
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Adventure"> 🧗 Adventure</label>
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Religious"> 🛕 Religious</label>
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Food"> 🍴 Food</label>
+            <label class="ai-check"><input type="checkbox" name="aiInterest" value="Shopping"> 🛍️ Shopping</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ai-check-group">
+          <legend>♿ Accessibility & walking considerations</legend>
+          <div class="ai-checks">
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="wheelchair"> ♿ Wheelchair</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="ramp"> 🛗 Ramp</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="accessibleToilet"> 🚻 Accessible toilet</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="lowWalkingDistance"> 📏 Low walking distance</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="seating"> 🪑 Seating</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="restArea"> 🛋️ Rest area</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="audioGuide"> 🎧 Audio guide</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="braille"> ⠿ Braille</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="captions"> 💬 Captions</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="signLanguage"> 🤟 Sign language</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="easyNavigation"> 🧭 Easy navigation</label>
+            <label class="ai-check"><input type="checkbox" name="aiAccessibility" value="quietSpaces"> 🤫 Quiet spaces</label>
+          </div>
+        </fieldset>
+
+        <div class="ai-natural-request">
+          <label for="aiUserPrompt">💬 Tell the AI what you want</label>
+          <textarea id="aiUserPrompt" rows="4" placeholder="Example: I want a relaxed 3-day Mumbai trip focused on heritage and sea views. Keep the route practical and do not include places outside Mumbai."></textarea>
+          <small>The AI will use this request together with your preferences. The destination lock still applies.</small>
+        </div>
+
+        <div id="aiPlannerError" class="ai-planner-error" hidden aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary">✨ Create My AI Travel Plan</button>
+      </form>
+
+      <div id="aiPlannerLoading" class="ai-planner-loading" hidden>
+        <div class="ai-spinner"></div>
+        <p data-ai-loading-text>AI is building your day-by-day itinerary...</p>
+      </div>
+
+      <div id="aiPlannerResult" class="ai-plan-result" hidden>
+        <div class="ai-plan-header">
+          <div>
+            <span class="eyebrow">Your itinerary</span>
+            <h3 id="aiPlanTitle"></h3>
+            <p id="aiPlanSummary" style="margin-top:8px;color:var(--ink-soft)"></p>
+          </div>
+          <div class="ai-plan-actions">
+            <button type="button" class="btn btn-ghost" id="aiSaveBtn">💾 Save</button>
+            <button type="button" class="btn btn-ghost" id="aiPrintBtn">🖨️ Print</button>
+          </div>
+        </div>
+
+        <div id="aiPlanMeta" class="ai-plan-meta"></div>
+        <div id="aiPlanDays"></div>
+        <div id="aiPlanExtras"></div>
+
+        <div id="aiRefineBox" class="ai-planner-refine" hidden>
+          <h4>🔄 Ask the AI to change your plan</h4>
+          <p>Try: “Make it cheaper”, “Remove the last place on Day 2”, or “Prioritize low walking distance”.</p>
+          <div class="ai-planner-refine-row">
+            <input id="aiRefineInstruction" type="text" placeholder="What would you like to change?">
+            <button type="button" class="btn btn-primary" id="aiRefineBtn">✨ Update Plan</button>
+          </div>
+          <div id="aiRefineError" class="ai-planner-error" hidden aria-live="polite" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SMART RECOMMENDATIONS ================= -->
+  <!-- <section id="recommend">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Smart feature</span>
+          <h2>🤖 Smart accessible recommendations</h2>
+          <p>Select a requirement to instantly surface the six highest-scoring destinations for it.</p>
+        </div>
+      </div>
+      <div class="chip-row">
+        <button class="chip" onclick="getSmartRecommendations('all')">🌎 All</button>
+        <button class="chip" onclick="getSmartRecommendations('mobility')">♿ Mobility</button>
+        <button class="chip" onclick="getSmartRecommendations('visual')">👁️ Visual</button>
+        <button class="chip" onclick="getSmartRecommendations('hearing')">🦻 Hearing</button>
+        <button class="chip" onclick="getSmartRecommendations('cognitive')">🧠 Cognitive</button>
+        <button class="chip" onclick="getSmartRecommendations('age')">👴 Age-friendly</button>
+      </div>
+      <div class="card-grid" id="recommendResults" style="margin-top:22px">
+        <p class="board-empty" style="grid-column:1/-1">Select a requirement above to see recommended destinations.</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- ================= MAP ================= -->
+  <section data-page="map" id="map-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Discover India</span>
+          <h2 id="map-title">Interactive tourism map</h2>
+          <p>Every marker is colour-coded by category. Click one to see accessibility highlights, or jump to it from a card above.</p>
+        </div>
+      </div>
+      <div class="map-legend" id="mapLegend"></div>
+      <div id="map" class="google-map" aria-label="Interactive tourism map of India"></div>
+    </div>
+  </section>
+
+  <!-- ================= TRANSPORT ================= -->
+  <section data-page="travel" id="transport">
+    <div class="wrap panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Travel without barriers</span>
+          <h2>🚆 Accessible travel &amp; transport</h2>
+          <p>Enter your journey details, then continue to a trusted booking partner for flights, trains or buses.</p>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="travelFrom">📍 From</label>
+          <input type="text" id="travelFrom" placeholder="Enter city or state" autocomplete="off">
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end;justify-content:center">
+          <button type="button" class="swap-btn" onclick="swapTravel()" aria-label="Swap starting location and destination">⇄</button>
+        </div>
+        <div class="field">
+          <label for="travelTo">📍 To</label>
+          <input type="text" id="travelTo" placeholder="Enter destination city or state" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="travelDate">📅 Travel date</label>
+          <input type="date" id="travelDate">
+        </div>
+        <div class="field">
+          <label for="passengers">👥 Passengers</label>
+          <select id="passengers">
+            <option value="1">1 Passenger</option><option value="2">2 Passengers</option>
+            <option value="3">3 Passengers</option><option value="4">4 Passengers</option>
+            <option value="5">5 Passengers</option><option value="6">6 Passengers</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="transportAccessibility">♿ Accessibility requirement</label>
+          <select id="transportAccessibility">
+            <option value="all">🌟 Any requirement</option>
+            <option value="mobility">♿ Mobility / wheelchair</option>
+            <option value="visual">👁️ Visual assistance</option>
+            <option value="hearing">🦻 Hearing assistance</option>
+            <option value="cognitive">🧠 Cognitive support</option>
+            <option value="age">👴 Senior / age friendly</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="searchTransport()">🔎 Find transport</button>
+      <p class="msg" id="transportMessage" aria-live="polite">Enter your journey details above, then choose a transport option.</p>
+
+      <h3 style="margin-top:24px;font-size:1.1rem">Choose your transport</h3>
+      <div class="mode-row">
+        <button type="button" class="mode-btn" onclick="bookTransport('flight')">
+          <span class="micon">✈️</span><strong>Flight</strong><small>Continue to ixigo</small>
+        </button>
+        <button type="button" class="mode-btn" onclick="bookTransport('train')">
+          <span class="micon">🚆</span><strong>Train</strong><small>Continue to ConfirmTkt</small>
+        </button>
+        <button type="button" class="mode-btn" onclick="bookTransport('bus')">
+          <span class="micon">🚌</span><strong>Bus</strong><small>Continue to redBus</small>
+        </button>
+      </div>
+      <div id="transportRedirect"></div>
+
+      <div class="notice"><span>ℹ️</span><p>Booking is completed on the selected partner's website. Your journey details are used only to prepare your search before redirecting.</p></div>
+    </div>
+  </section>
+
+  <section data-page="travel" id="stays">
+  <!-- ================= STAYS ================= -->
+    <div class="stays-search-card">
+
+        <div class="stays-field">
+
+            <label for="stayDestination">
+                📍 Destination
+            </label>
+
+            <input
+                type="text"
+                id="stayDestination"
+                placeholder="Enter city or state"
+                autocomplete="off"
+            >
+
+        </div>
+
+        <div class="stays-field">
+
+            <label for="stayCheckIn">
+                📅 Check-in
+            </label>
+
+            <input
+                type="date"
+                id="stayCheckIn"
+            >
+
+        </div>
+
+        <div class="stays-field">
+
+            <label for="stayCheckOut">
+                📅 Check-out
+            </label>
+
+            <input
+                type="date"
+                id="stayCheckOut"
+            >
+
+        </div>
+
+        <div class="stays-field">
+
+            <label for="stayGuests">
+                👥 Guests
+            </label>
+
+            <select id="stayGuests">
+
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+
+            </select>
+
+        </div>
+
+        <button
+            type="button"
+            class="stays-search-btn"
+            onclick="findHotels()">
+
+            🔎 Find Hotels
+
+        </button>
+
+    </div>
+
+    <p
+        id="staysMessage"
+        class="stays-message"
+        aria-live="polite">
+
+        Enter your destination and travel dates to find hotels.
+
+    </p>
+
+    <div
+        id="staysResults"
+        class="stays-results">
+
+        <div class="stays-empty">
+
+            <span class="stays-empty-icon">🏨</span>
+
+            <h3>Find Your Stay</h3>
+
+            <p>
+                Enter a destination and click Find Hotels to see
+                available hotel options.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- BOOKING REDIRECT -->
+    <div id="staysRedirect" aria-live="polite"></div>
+
+    <div class="hotel-booking-notice">
+
+        <span>ℹ️</span>
+
+        <p>
+            Hotel availability, prices and final reservations are
+            completed on the selected booking partner's website.
+        </p>
+
+    </div>
+
+</section>
+
+
+  <!-- ================= RIDES ================= -->
+  <section data-page="travel" id="rides">
+    <div class="wrap panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Local ride service</span>
+          <h2>🚕 Book a ride</h2>
+          <p>Enter your pickup and destination, then continue to Uber to request a ride.</p>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label for="uberPickup">📍 Pickup location</label><input type="text" id="uberPickup" placeholder="Enter pickup city or location" autocomplete="off"></div>
+        <div class="field"><label for="uberDestination">📍 Destination</label><input type="text" id="uberDestination" placeholder="Enter destination" autocomplete="off"></div>
+        <div class="field">
+          <label for="uberPassengers">👥 Passengers</label>
+          <select id="uberPassengers">
+            <option value="1">1 Passenger</option><option value="2">2 Passengers</option><option value="3">3 Passengers</option>
+            <option value="4">4 Passengers</option><option value="5">5 Passengers</option><option value="6">6 Passengers</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="uberRideType">🚕 Ride type</label>
+          <select id="uberRideType">
+            <option value="uberx">UberX</option><option value="uberxl">UberXL</option>
+            <option value="auto">Uber Auto</option><option value="moto">Uber Moto</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="bookUber()">🚕 Continue to Uber</button>
+      <p class="msg" id="uberMessage" aria-live="polite">Enter your pickup and destination to continue to Uber.</p>
+      <div id="uberRedirect"></div>
+    </div>
+  </section>
+
+  <!-- ================= NEEDS EXPLAINER ================= -->
+  <section data-page="accessibility" id="needs">
+    <div class="wrap">
+      <div class="section-head" style="display:block;text-align:center">
+        <span class="eyebrow" style="justify-content:center">Travel for everyone</span>
+        <h2>Designed around your needs</h2>
+        <p style="margin:8px auto 0">Our destination information considers five different accessibility requirements.</p>
+      </div>
+      <div class="needs-grid">
+        <article class="need-card"><span class="nic">♿</span><h3>Mobility</h3><p>Wheelchair access, ramps, accessible toilets, parking and reduced walking requirements.</p></article>
+        <article class="need-card"><span class="nic">👁️</span><h3>Visual</h3><p>Audio guides, tactile experiences, Braille information and audio descriptions.</p></article>
+        <article class="need-card"><span class="nic">🦻</span><h3>Hearing</h3><p>Captions, written guides and visual information for important announcements.</p></article>
+        <article class="need-card"><span class="nic">🧠</span><h3>Cognitive</h3><p>Simple navigation, clear signage and calmer spaces where available.</p></article>
+        <article class="need-card"><span class="nic">👴</span><h3>Age-friendly</h3><p>Seating, rest areas and information about walking requirements.</p></article>
+      </div>
+    </div>
+  </section>
+<!-- ================= FEEDBACK SECTION ================= -->
+
+
+<!-- ================= SOS / EMERGENCY SECTION ================= -->
+<section data-page="sos" id="sos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Emergency safety</span>
+        <h2>SOS — Get Help Fast</h2>
+        <p>Save trusted contacts. When SOS is activated, your current GPS location is added to an emergency message.</p>
+      </div>
+    </div>
+
+    <div class="sos-layout">
+      <div class="sos-card">
+        <h3>👨‍👩‍👧 Trusted Contacts</h3>
+        <p>Add family members, friends or a travel companion who should receive your emergency location.</p>
+
+        <form id="sosContactForm" class="sos-form">
+          <label>Name
+            <input id="sosContactName" type="text" maxlength="80" required placeholder="e.g. Father">
+          </label>
+
+          <label>Phone number
+            <input id="sosContactPhone" type="tel" maxlength="20" required placeholder="+91 9876543210">
+          </label>
+
+          <button type="submit">+ Add contact</button>
+        </form>
+
+        <div id="sosContactsList" class="sos-contact-list"></div>
+
+        <button id="sosTrigger" class="sos-trigger" type="button">
+          🚨 SEND SOS
+        </button>
+
+        <div id="sosStatus" class="sos-status" aria-live="assertive"></div>
+
+        <p class="sos-note">
+          On a mobile phone, the SMS composer can be opened with the emergency message.
+          Server-side SMS can be enabled separately.
+        </p>
+      </div>
+
+      <div class="sos-card">
+        <h3>🚑 Emergency Authorities</h3>
+        <p>Use the call buttons for immediate emergency assistance.</p>
+
+        <div id="sosAuthorities" class="sos-authorities"></div>
+
+        <p class="sos-note">
+          India's unified emergency number is 112.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= END SOS ================= -->
+
+<section data-page="reviews" id="reviews">
+
+    <div class="wrap">
+
+        <div class="section-head">
+            <span class="eyebrow">
+                Traveller Feedback
+            </span>
+
+            <h2>
+                Share Your Experience
+            </h2>
+
+            <p>
+                Select a destination, give a rating,
+                write your review and upload photo evidence.
+            </p>
+        </div>
+
+
+        <form id="reviewForm">
+
+            <!-- LOCATION -->
+
+            <div class="field">
+
+                <label for="reviewDestination">
+                    📍 Destination
+                </label>
+
+                <select
+                    id="reviewDestination"
+                    required
+                >
+                    <option value="">
+                        Select a destination
+                    </option>
+                </select>
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <div class="field">
+
+                <label for="reviewName">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="reviewName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- RATING -->
+
+            <div class="field">
+
+                <label>
+                    ⭐ Rating
+                </label>
+
+                <div
+                    id="starPicker"
+                    class="star-picker"
+                >
+
+                    <button
+                        type="button"
+                        class="star-btn"
+                        data-rating="1"
+                    >★</button>
+
+                    <button
+                        type="button"
+                        class="star-btn"
+                        data-rating="2"
+                    >★</button>
+
+                    <button
+                        type="button"
+                        class="star-btn"
+                        data-rating="3"
+                    >★</button>
+
+                    <button
+                        type="button"
+                        class="star-btn"
+                        data-rating="4"
+                    >★</button>
+
+                    <button
+                        type="button"
+                        class="star-btn"
+                        data-rating="5"
+                    >★</button>
+
+                </div>
+
+                <div id="ratingText">
+                    Choose a rating
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW -->
+
+            <div class="field">
+
+                <label for="reviewText">
+                    📝 Your Review
+                </label>
+
+                <textarea
+                    id="reviewText"
+                    rows="5"
+                    placeholder="Write your experience..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- PHOTO -->
+
+            <div class="field">
+
+                <label for="reviewPhotos">
+                    📷 Visual Photo Evidence
+                </label>
+
+                <input
+                    type="file"
+                    id="reviewPhotos"
+                    accept="image/*"
+                    multiple
+                >
+
+                <small>
+                    Maximum 5 photos.
+                </small>
+
+                <div id="photoPreview"></div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Submit Feedback
+            </button>
+
+
+            <p
+                id="reviewMessage"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+
+        <!-- REVIEWS -->
+
+        <div class="reviews-section">
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <h3 style="margin:0">Traveller Reviews</h3>
+                <div style="display:flex;align-items:center;gap:10px">
+                    <span id="adminStatus" style="font-size:.82rem;color:#6b7280"></span>
+                    <button type="button" id="adminLoginBtn" class="btn secondary">🔑 Admin Login</button>
+                </div>
+            </div>
+
+            <div id="reviewsList">
+                <p>
+                    No reviews yet.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= END FEEDBACK ================= -->
+
+
+  <!-- ================= 360 VIRTUAL TOURS CATALOGUE ================= -->
+  <section data-page="virtual-tours" id="virtual-tours-page" class="virtual-tours-page" hidden>
+    <div class="wrap">
+      <div class="virtual-hero">
+        <span class="eyebrow">ROAMEASE VIRTUAL INDIA</span>
+        <h2>Explore India's heritage in 360°</h2>
+        <p>Explore destinations through Google's interactive 360° Street View wherever panorama coverage is available. Every destination uses the same viewer and its existing map coordinates.</p>
+        <div class="virtual-hero-stats">
+          <div><strong id="virtualTotalCount">—</strong><span>Destinations listed</span></div>
+          <div><strong id="virtualReadyCount">On demand</strong><span>360° coverage lookup</span></div>
+          <div><strong>AI</strong><span>Heritage guide planned</span></div>
+        </div>
+      </div>
+
+      <div class="virtual-catalogue-toolbar panel">
+        <label class="sr-only" for="virtualSearch">Search destinations</label>
+        <input id="virtualSearch" type="search" placeholder="Search monument, city or state…" autocomplete="off">
+        <label class="sr-only" for="virtualStateFilter">Filter by state</label>
+        <select id="virtualStateFilter"><option value="">All states &amp; UTs</option></select>
+        <label class="sr-only" for="virtualStatusFilter">Filter tour availability</label>
+        <select id="virtualStatusFilter">
+          <option value="all">All availability</option>
+          <option value="available">360° found</option>
+          <option value="coming-soon">Not checked / unavailable</option>
+        </select>
+      </div>
+
+      <div class="virtual-results-head">
+        <div><span class="eyebrow">DISCOVER</span><h3>Virtual tour catalogue</h3></div>
+        <span id="virtualResultCount" class="count-pill" aria-live="polite">Loading destinations…</span>
+      </div>
+      <div id="virtualTourGrid" class="virtual-tour-grid" aria-live="polite">
+        <div class="virtual-loading">Loading the destination catalogue…</div>
+      </div>
+      <p class="virtual-rights-note"><strong>Coverage note:</strong> 360° imagery depends on Google Street View coverage around each destination. Select “Open 360° view” to check nearby coverage. Places without Street View remain listed and can be opened in Google Maps for alternative viewpoints.</p>
+    </div>
+  </section>
+
+  <!-- Shared 360° Street View viewer used by every destination card -->
+  <div id="virtualTourModal" class="virtual-viewer-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="virtualViewerTitle">
+    <div class="virtual-viewer-dialog">
+      <div class="virtual-viewer-header">
+        <div><span class="eyebrow">ROAMEASE 360° EXPERIENCE</span><h3 id="virtualViewerTitle">Virtual tour</h3><p id="virtualViewerStatus" aria-live="polite">Preparing panorama…</p></div>
+        <button type="button" id="virtualViewerClose" class="virtual-viewer-close" aria-label="Close 360 degree viewer">×</button>
+      </div>
+      <div id="virtualStreetView" class="virtual-street-view"><div class="virtual-viewer-message">Loading panorama…</div></div>
+      <div class="virtual-viewer-footer"><span>Drag to look around · Use + / − to zoom</span><a id="virtualGoogleMapsLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>
+    </div>
+  </div>
+
+</main>
+
+
+<!-- ================= AI LOCAL LANGUAGE ASSISTANT ================= -->
+<section data-page="language" id="languageAssistantPage" class="language-page" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">TRAVEL WITHOUT LANGUAGE BARRIERS</span>
+        <h2>AI Local Language Assistant</h2>
+        <p>Translate useful travel conversations across India. For important instructions, confirm the meaning with a fluent speaker.</p>
+      </div>
+    </div>
+    <div class="language-layout">
+      <section class="language-translator panel" aria-labelledby="translatorHeading">
+        <h3 id="translatorHeading">Translate a message</h3>
+        <div class="language-select-row">
+          <label>From
+            <select id="languageSource">
+              <option value="auto">Detect language</option>
+              <option value="English">English</option><option value="Hindi">Hindi</option><option value="Odia">Odia</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Kannada">Kannada</option><option value="Malayalam">Malayalam</option><option value="Marathi">Marathi</option><option value="Gujarati">Gujarati</option><option value="Punjabi">Punjabi</option><option value="Assamese">Assamese</option><option value="Urdu">Urdu</option>
+            </select>
+          </label>
+          <button type="button" id="languageSwap" class="btn btn-ghost" aria-label="Swap languages">⇄</button>
+          <label>To
+            <select id="languageTarget">
+              <option value="Hindi">Hindi</option><option value="English">English</option><option value="Odia">Odia</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Kannada">Kannada</option><option value="Malayalam">Malayalam</option><option value="Marathi">Marathi</option><option value="Gujarati">Gujarati</option><option value="Punjabi">Punjabi</option><option value="Assamese">Assamese</option><option value="Urdu">Urdu</option>
+            </select>
+          </label>
+        </div>
+        <label for="languageInput" class="language-field-label">Your message</label>
+        <textarea id="languageInput" rows="4" maxlength="1000" placeholder="Example: Please show me the nearest accessible entrance."></textarea>
+        <div class="language-actions">
+          <button type="button" class="btn btn-ghost" id="languageListenInput">🎙️ Speak</button>
+          <button type="button" class="btn btn-primary" id="languageTranslate">Translate message</button>
+        </div>
+        <p id="languageStatus" class="language-status" role="status" aria-live="polite"></p>
+        <div class="language-result" aria-live="polite">
+          <div class="language-result-head"><strong>Translation</strong><button type="button" class="btn btn-ghost" id="languageCopy" disabled>Copy</button></div>
+          <p id="languageOutput">Your translation will appear here.</p>
+          <button type="button" class="btn btn-ghost" id="languageSpeakOutput" disabled>🔊 Listen to translation</button>
+        </div>
+        <p class="language-note">AI translations can make mistakes. Verify medical, safety, emergency and accessibility instructions with a trusted local source.</p>
+      </section>
+      <aside class="language-phrasebook panel">
+        <h3>Quick travel phrases</h3>
+        <p>Choose a phrase to translate it into your selected language.</p>
+        <div class="language-phrase-list">
+          <button type="button" data-phrase="Where is the nearest bus stop?">🚌 Where is the nearest bus stop?</button>
+          <button type="button" data-phrase="How much does this cost?">💰 How much does this cost?</button>
+          <button type="button" data-phrase="Please help me find the accessible entrance.">♿ Please help me find the accessible entrance.</button>
+          <button type="button" data-phrase="I need a doctor. Where is the nearest hospital?">🏥 I need a doctor. Where is the nearest hospital?</button>
+          <button type="button" data-phrase="Please speak slowly.">🗣️ Please speak slowly.</button>
+          <button type="button" data-phrase="Thank you for your help.">🙏 Thank you for your help.</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GEMINI TOURISM CHATBOT ================= -->
+<div id="roameaseChatbot" class="re-chatbot">
+  <button id="reChatToggle" class="re-chat-toggle" type="button" aria-label="Open RoamEase AI assistant" aria-expanded="false">💬</button>
+  <section id="reChatPanel" class="re-chat-panel" aria-label="RoamEase AI tourism assistant" hidden>
+    <header class="re-chat-header">
+      <div><strong>RoamEase AI Assistant</strong><small>Tourism • Heritage • Accessibility</small></div>
+      <button id="reChatClose" type="button" aria-label="Close chat">×</button>
+    </header>
+    <div id="reChatMessages" class="re-chat-messages" aria-live="polite">
+      <div class="re-chat-bubble assistant">Hello! I'm your RoamEase travel assistant. Ask me about tourist places, heritage, culture or accessible travel in India.</div>
+    </div>
+    <form id="reChatForm" class="re-chat-form">
+      <label class="sr-only" for="reChatInput">Your message</label>
+      <input id="reChatInput" type="text" maxlength="2000" placeholder="Ask about a destination..." autocomplete="off" required>
+      <button id="reChatSend" type="submit">Send</button>
+    </form>
+    <p class="re-chat-disclaimer">AI responses may be inaccurate. Verify important travel and accessibility details before your visit.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><strong>RoamEase — Accessible Tourism India</strong><br><span style="font-size:.88rem;opacity:.85">Making travel more inclusive for everyone.</span></div>
+    <small>© 2026 Accessible Tourism India</small>
+  </div>
+</footer>
+<script src="tourism-slideshow.js" defer></script>
+<script src="script1.js"></script>
+<script src="ai-planner.js"></script>
+<script src="chatbot.js"></script>
+<script src="feedback.js"></script>
+
+
+<script id="sugam-final-auth">
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const USERS = 'sugamYatraUsers';
+  const SESSION = 'sugamYatraSession';
+
+  function readUsers(){
+    try { return JSON.parse(localStorage.getItem(USERS) || '[]'); }
+    catch(e){ return []; }
+  }
+  function writeUsers(v){ localStorage.setItem(USERS, JSON.stringify(v)); }
+  function normalizePhone(v){
+    const s=String(v||'').trim();
+    if(!s) return '';
+    const plus=s.charAt(0)==='+';
+    const digits=s.replace(/\D/g,'');
+    return (plus?'+':'')+digits;
+  }
+  function message(text,error=false){
+    const el=$('sugamGateMessage');
+    if(!el) return;
+    el.textContent=text;
+    el.classList.toggle('error',error);
+    el.classList.toggle('success',!error && !!text);
+  }
+  function showTab(which){
+    const loginTab=$('sugamLoginTab'), regTab=$('sugamRegisterTab');
+    const login=$('sugamGateLogin'), reg=$('sugamGateRegister');
+    const isReg=which==='register';
+    loginTab.classList.toggle('active',!isReg); loginTab.setAttribute('aria-selected',String(!isReg));
+    regTab.classList.toggle('active',isReg); regTab.setAttribute('aria-selected',String(isReg));
+    login.classList.toggle('active',!isReg); login.setAttribute('aria-hidden',String(isReg));
+    reg.classList.toggle('active',isReg); reg.setAttribute('aria-hidden',String(!isReg));
+    const forgot=$('sugamForgotPanel'); if(forgot) forgot.classList.remove('active');
+    message('');
+  }
+  window.sugamShowRegister=()=>showTab('register');
+  window.sugamShowLogin=()=>showTab('login');
+
+  function passwordState(v){
+    return {length:v.length>=8,upper:/[A-Z]/.test(v),lower:/[a-z]/.test(v),number:/\d/.test(v),special:/[!@#$%^&*(),.?":{}|<>]/.test(v)};
+  }
+  function updateRules(){
+    const input=$('sugamGateRegisterPassword'); if(!input) return;
+    const s=passwordState(input.value);
+    const labels={length:'At least 8 characters',upper:'One uppercase letter (A-Z)',lower:'One lowercase letter (a-z)',number:'One number (0-9)',special:'One special character (!@#$%)'};
+    Object.keys(s).forEach(k=>{
+      const el=document.querySelector('[data-rule="'+k+'"]'); if(!el) return;
+      el.textContent=(s[k]?'✓ ':'✗ ')+labels[k]; el.classList.toggle('valid',s[k]); el.classList.toggle('invalid',!s[k]);
+    });
+  }
+  function updateConfirm(){
+    const p=$('sugamGateRegisterPassword'), c=$('sugamGateRegisterConfirm'), s=$('sugamConfirmStatus');
+    if(!p||!c||!s) return;
+    if(!c.value){s.textContent='';s.className='sugam-confirm-status';return;}
+    const ok=p.value===c.value;s.textContent=ok?'✓ Passwords match':'✗ Passwords do not match';s.className='sugam-confirm-status '+(ok?'ok':'bad');
+  }
+  function countryCode(){
+    const sel=$('sugamGateCountryCode');
+    if(!sel) return '+91';
+    if(sel.value==='other') return normalizePhone($('sugamGateOtherCountryCode')?.value);
+    return sel.value;
+  }
+  function buildPhone(){
+    let code=countryCode(), local=normalizePhone($('sugamGateRegisterPhone')?.value);
+    if(!code||!local) return '';
+    if(local.startsWith('+')){
+      local=local.slice(1);
+      if(local.startsWith(code.slice(1))) local=local.slice(code.length-1);
+    }
+    local=local.replace(/^0+/,'');
+    return code+local;
+  }
+  function phoneError(code,local,full){
+    if(!/^\+[1-9]\d{0,2}$/.test(code)) return 'Please enter a valid country code, such as +91 or +44.';
+    const d=String(local||'').replace(/\D/g,''); const total=String(full||'').replace(/\D/g,'').length;
+    if(d.length<4||d.length>14||total<7||total>15) return 'Please enter a valid international phone number (7–15 digits including country code).';
+    if(code==='+91'&&!/^[6-9]\d{9}$/.test(d)) return 'For India (+91), enter a valid 10-digit mobile number beginning with 6–9.';
+    return '';
+  }
+  function updatePhone(){
+    const sel=$('sugamGateCountryCode'), other=$('sugamOtherCodeWrap'), help=$('sugamPhoneHelp');
+    if(!sel) return;
+    if(other) other.hidden=sel.value!=='other';
+    if(help) help.textContent=sel.value==='+91'?'India selected: enter your 10-digit Indian mobile number.':sel.value==='other'?'Enter your country code and mobile number. International numbers are accepted.':'International number selected: enter the mobile number used in your home country.';
+  }
+  async function hash(v){
+    if(window.crypto?.subtle && window.TextEncoder){
+      const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+      return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    return 'plain:'+v;
+  }
+  function sessionUser(u){
+    localStorage.setItem(SESSION,JSON.stringify({name:u.name,email:u.email,phone:u.phone,accessibilityPreferences:u.accessibilityPreferences||[],loginAt:new Date().toISOString()}));
+  }
+  function openSite(){
+    const gate=$('sugamFirstGate'); gate.hidden=true;gate.setAttribute('aria-hidden','true');document.body.classList.remove('sugam-login-locked');
+    const bar=$('sugamUserBar'), name=$('sugamUserName');
+    let s=null;try{s=JSON.parse(localStorage.getItem(SESSION)||'null')}catch(e){}
+    if(bar&&name&&s){name.textContent='Hi, '+s.name;bar.style.display='flex';}
+  }
+  function openGate(){
+    const gate=$('sugamFirstGate'); gate.hidden=false;gate.setAttribute('aria-hidden','false');document.body.classList.add('sugam-login-locked');
+    const bar=$('sugamUserBar');if(bar)bar.style.display='none';
+  }
+  function bind(){
+    const loginTab=$('sugamLoginTab'),regTab=$('sugamRegisterTab'),login=$('sugamGateLogin'),reg=$('sugamGateRegister');
+    if(!loginTab||!regTab||!login||!reg){console.error('RoamEase auth elements missing');return;}
+    loginTab.addEventListener('click',()=>showTab('login'));
+    regTab.addEventListener('click',()=>showTab('register'));
+    $('sugamGateRegisterPassword')?.addEventListener('input',()=>{updateRules();updateConfirm()});
+    $('sugamGateRegisterConfirm')?.addEventListener('input',updateConfirm);
+    $('sugamGateCountryCode')?.addEventListener('change',updatePhone); updatePhone();
+
+    reg.addEventListener('submit',async e=>{
+      e.preventDefault();
+      try{
+        const name=$('sugamGateRegisterName').value.trim(), local=$('sugamGateRegisterPhone').value.trim(), code=countryCode(), phone=buildPhone();
+        const email=$('sugamGateRegisterEmail').value.trim().toLowerCase(), pass=$('sugamGateRegisterPassword').value, confirm=$('sugamGateRegisterConfirm').value;
+        if(!name||!local||!email||!pass||!confirm){message('Please fill in all required fields.',true);return;}
+        const pe=phoneError(code,local,phone);if(pe){message(pe,true);return;}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message('Please enter a valid email address.',true);return;}
+        const st=passwordState(pass);if(!Object.values(st).every(Boolean)){message('Please satisfy all password requirements.',true);return;}
+        if(pass!==confirm){message('Passwords do not match.',true);return;}
+        const list=readUsers();
+        if(list.some(u=>String(u.email||'').toLowerCase()===email||normalizePhone(u.phone)===phone)){message('This email or phone number is already registered. Please login.',true);return;}
+        const prefs=[...document.querySelectorAll('input[name="sugamAccessibility"]:checked')].map(x=>x.value);
+        const u={name,phone,email,passwordHash:await hash(pass),accessibilityPreferences:prefs};list.push(u);writeUsers(list);sessionUser(u);
+        message('Registration successful. Welcome to RoamEase!');
+        setTimeout(openSite,250);
+      }catch(err){console.error(err);message('Registration could not be completed. Please try again.',true);}
+    });
+
+    login.addEventListener('submit',async e=>{
+      e.preventDefault();const contact=$('sugamGateLoginContact').value.trim(),pass=$('sugamGateLoginPassword').value;
+      if(!contact||!pass){message('Please enter your email/phone and password.',true);return;}
+      const h=await hash(pass), normalized=normalizePhone(contact);let u=readUsers().find(x=>(String(x.email||'').toLowerCase()===contact.toLowerCase()||normalizePhone(x.phone)===normalized)&&x.passwordHash===h);
+      if(!u) u=readUsers().find(x=>(String(x.email||'').toLowerCase()===contact.toLowerCase()||normalizePhone(x.phone)===normalized)&&x.password===pass);
+      if(!u){message('Invalid email/phone or password.',true);return;}sessionUser(u);message('Login successful. Welcome back!');setTimeout(openSite,250);
+    });
+
+    $('sugamForgotOpen')?.addEventListener('click',()=>{$('sugamForgotPanel').classList.add('active');$('sugamForgotContact')?.focus()});
+    $('sugamForgotClose')?.addEventListener('click',()=>{$('sugamForgotPanel').classList.remove('active');$('sugamForgotOpen')?.focus()});
+    $('sugamForgotForm')?.addEventListener('submit',e=>{e.preventDefault();const c=$('sugamForgotContact').value.trim(),n=normalizePhone(c);const ok=readUsers().some(u=>String(u.email||'').toLowerCase()===c.toLowerCase()||normalizePhone(u.phone)===n);if(!ok){message('No account was found with that email or phone number.',true);return;}message('Reset request received. Connect the backend for real OTP/reset email.');$('sugamForgotPanel').classList.remove('active');});
+    $('sugamLogoutBtn')?.addEventListener('click',()=>{localStorage.removeItem(SESSION);openGate();login.reset();reg.reset();showTab('login');message('You have been logged out. Please login or register to continue.')});
+
+    let existing=null;try{existing=JSON.parse(localStorage.getItem(SESSION)||'null')}catch(e){}
+    if(existing?.name&&existing?.email) openSite(); else {openGate();showTab('login');}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+})();
+</script>
+<script src="sos.js"></script>
+<script src="virtual-tours.js" defer></script>
+<script src="language-assistant.js" defer></script>
+<script>
+/* RoamEase page-style navigation. Existing feature scripts and APIs are kept intact. */
+(function () {
+  const allowedPages = ['home', 'explore', 'planner', 'virtual-tours', 'map', 'travel', 'accessibility', 'reviews', 'sos', 'language'];
+  const pageNodes = Array.from(document.querySelectorAll('[data-page]'));
+  const navButtons = Array.from(document.querySelectorAll('[data-page-target]'));
+  const pageTitles = {
+    home: 'Welcome to RoamEase', explore: 'Explore India', planner: 'Plan your journey with AI',
+    map: 'Discover destinations on the map', 'virtual-tours': '360° Virtual Tours', language: 'AI Local Language Assistant', travel: 'Travel services',
+    accessibility: 'Accessible travel for everyone', reviews: 'Traveller reviews', sos: 'Emergency assistance'
+  };
+
+  function showPage(page, updateHash = true) {
+    if (!allowedPages.includes(page)) page = 'home';
+    pageNodes.forEach(node => {
+      const visible = node.dataset.page === page;
+      node.hidden = !visible;
+      node.setAttribute('aria-hidden', String(!visible));
+    });
+    navButtons.forEach(button => {
+      const active = button.dataset.pageTarget === page;
+      button.classList.toggle('active', active);
+      if (active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    document.body.dataset.activePage = page;
+    document.title = pageTitles[page] + ' | RoamEase';
+    if (updateHash && location.hash !== '#page-' + page) history.replaceState(null, '', '#page-' + page);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (page === 'map') {
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
+  }
+
+  navButtons.forEach(button => button.addEventListener('click', () => showPage(button.dataset.pageTarget)));
+  const initial = location.hash.startsWith('#page-') ? location.hash.slice(6) : 'home';
+  showPage(initial, false);
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#page-')) showPage(location.hash.slice(6), false);
+  });
+})();
+</script>
+
+</body>
+</html>
