@@ -17511,7 +17511,7 @@ function showRecommendationMessage(
         script.async = true;
         script.defer = true;
         script.dataset.accessibleGoogleMaps = "true";
-        script.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyB7ahP9yxDi9Nk9faOmVExvyvGzVsr5SLg&callback=initMap";
+        script.src = "https://maps.googleapis.com/maps/api/js?key=&callback=initMap";
 
         script.onerror = function () {
             var mapElement = getElement("map");
